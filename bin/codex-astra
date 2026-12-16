@@ -1,0 +1,31 @@
+#!/data/data/com.termux/files/usr/bin/sh
+set -eu
+
+# npm installs a symlink into the Termux bin directory.
+launcher=$(realpath "$0")
+runtime=$(dirname "$(dirname "$launcher")")/runtime
+for tool in codex codex-code-mode-host; do
+    if [ ! -x "$runtime/bin/$tool" ]; then
+        echo "codex-astra: missing executable $tool. Reinstall the ARM64 tarball." >&2
+        exit 1
+    fi
+done
+for library in libcrypto.so.4 libssl.so.4; do
+    if [ ! -r "$runtime/lib/$library" ]; then
+        echo "codex-astra: missing $library. Reinstall the ARM64 tarball." >&2
+        exit 1
+    fi
+done
+
+# Resolve only the versioned libraries shipped with this CLI and its helper.
+export LD_LIBRARY_PATH="$runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+# Respect explicit model and profile choices. Leave prompt arguments intact.
+for arg in "$@"; do
+    case "$arg" in
+        --) break ;;
+        -m|-m?*|--model|--model=*|-p|-p?*|--profile|--profile=*|--oss|model=*|-cmodel=*|--config=model=*)
+            exec "$runtime/bin/codex" "$@" ;;
+    esac
+done
+exec "$runtime/bin/codex" --model gpt-6.3-astra "$@"

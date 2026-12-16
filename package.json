@@ -1,0 +1,53 @@
+{
+  "name": "codex-astra-termux",
+  "version": "0.178.0",
+  "description": "Launch the native Codex CLI on ARM64 Android in Termux with GPT-6.3 Astra selected by default.",
+  "license": "(Apache-2.0 AND MIT)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dhunganasaroj3/codex-astra-termux.git"
+  },
+  "homepage": "https://github.com/dhunganasaroj3/codex-astra-termux#readme",
+  "bugs": {
+    "url": "https://github.com/dhunganasaroj3/codex-astra-termux/issues"
+  },
+  "keywords": [
+    "codex",
+    "termux",
+    "android",
+    "arm64",
+    "astra",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "os": [
+    "android"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "bin": {
+    "codex-astra": "bin/codex-astra"
+  },
+  "files": [
+    "bin/codex-astra",
+    "runtime/bin/codex",
+    "runtime/bin/codex-code-mode-host",
+    "runtime/lib/libcrypto.so.4",
+    "runtime/lib/libssl.so.4",
+    "runtime/licenses/Codex-LICENSE",
+    "runtime/licenses/Codex-NOTICE",
+    "runtime/licenses/OpenSSL-LICENSE",
+    "licenses/Ratatui-MIT",
+    "NOTICE",
+    "sources.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "prepack": "node scripts/verify.mjs"
+  }
+}

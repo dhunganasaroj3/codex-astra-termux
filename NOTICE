@@ -1,0 +1,15 @@
+codex-astra-termux is an independent launcher for Android ARM64.
+The launcher is licensed under Apache-2.0 and uses @mmmbuto/codex-cli-termux
+as a reference for packaging on Android.
+
+The npm artifact includes unmodified files from the Termux project.
+OpenAI Codex 0.178.0-1 (Apache-2.0, MIT)
+https://github.com/termux/termux-packages/tree/master/packages/codex
+See runtime/licenses/Codex-LICENSE and runtime/licenses/Codex-NOTICE.
+The bundled Codex build includes code derived from Ratatui.
+See licenses/Ratatui-MIT for its license and copyright notice.
+
+OpenSSL 4.1.1 (Apache-2.0)
+Copyright 1995-2026 The OpenSSL Project Authors. All Rights Reserved.
+https://github.com/openssl/openssl/tree/openssl-4.1.1
+See runtime/licenses/OpenSSL-LICENSE.

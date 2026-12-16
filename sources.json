@@ -1,0 +1,18 @@
+{
+  "codex": {
+    "url": "https://packages.termux.dev/apt/termux-main/pool/main/c/codex/codex_0.178.0-1_aarch64.deb",
+    "sha256": "3e6524e7c7530e694c56a07b344dce9da072c0c3bd847f7969478d81751b042a",
+    "files": {
+      "bin/codex": "a82017b41171f7b5f256030650818628fb2a5e933d5757004b2ae634ce3b5640",
+      "bin/codex-code-mode-host": "547dd14dc94d8996bcd2731d8233a247d99d4c4011284e3c5e105aacd2e9d0ad"
+    }
+  },
+  "openssl": {
+    "url": "https://packages.termux.dev/apt/termux-main/pool/main/o/openssl/openssl_1:4.1.1_aarch64.deb",
+    "sha256": "7fc9cc8ce4e8212cabb70d782dbfdebffab1a42a5f9aee15b706be19e51a5368",
+    "files": {
+      "lib/libcrypto.so.4": "27a9916ac89b8dc5c1971d77a79675089571c3376db468f99c031b55d0293c69",
+      "lib/libssl.so.4": "a0ec81f7b318a2713c9fc6ea90e23e58e1d18c79423a6a9f70cfc0f1eacb2c7a"
+    }
+  }
+}
